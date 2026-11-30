@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excellent Generates - AI Video Generator</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#090b14;color:#fff;
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+header{
+  display:flex;justify-content:space-between;
+  align-items:center;padding:20px 6%;
+  border-bottom:1px solid #25283a;
+}
+.logo{font-size:21px;font-weight:bold;color:#a78bfa}
+.logo span{color:white}
+nav a{color:#bbb;text-decoration:none;margin-left:20px;font-size:14px}
+main{max-width:1050px;margin:auto;padding:55px 20px}
+.hero{text-align:center;margin-bottom:35px}
+.hero h1{font-size:38px;margin-bottom:12px}
+.hero h1 span{color:#a78bfa}
+.hero p{color:#a1a1b5;line-height:1.6}
+.badge{
+ display:inline-block;background:#211b39;color:#c4b5fd;
+ padding:8px 14px;border-radius:30px;
+ font-size:12px;margin-bottom:20px;
+}
+.panel{
+ background:#121524;border:1px solid #292d43;
+ border-radius:18px;padding:25px;
+}
+.tabs{display:flex;gap:10px;margin-bottom:24px}
+.tab{
+ flex:1;padding:13px;border:1px solid #34364a;
+ background:#191d2d;color:#bbb;border-radius:10px;
+ cursor:pointer;font-size:14px;
+}
+.tab.active{background:#49328b;color:white;border-color:#8b5cf6}
+label{display:block;margin:18px 0 10px;font-size:14px;font-weight:bold}
+textarea,select{
+ width:100%;padding:15px;border-radius:10px;
+ background:#0b0e19;border:1px solid #35394d;
+ color:white;font-size:14px;outline:none;
+}
+textarea{height:125px;resize:vertical}
+select{margin-top:5px}
+.upload{
+ border:1px dashed #555779;padding:25px;
+ text-align:center;border-radius:12px;
+ color:#aaa;cursor:pointer;
+}
+.upload input{max-width:100%;margin-top:15px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.generate{
+ width:100%;padding:16px;margin-top:25px;
+ background:linear-gradient(90deg,#7447e8,#a855f7);
+ color:white;border:0;border-radius:11px;
+ font-size:16px;font-weight:bold;cursor:pointer;
+}
+.generate:active{opacity:.8}
+.preview{
+ margin-top:25px;padding:25px;
+ border:1px solid #292d43;border-radius:15px;
+ background:#101321;text-align:center;
+}
+.preview-box{
+ min-height:180px;display:flex;align-items:center;
+ justify-content:center;color:#777;
+ background:#090b14;border-radius:12px;margin-top:15px;
+}
+#message{color:#c4b5fd;margin-top:15px;font-size:13px;line-height:1.5}
+footer{text-align:center;padding:30px;color:#777;font-size:12px}
+[hidden]{display:none!important}
+@media(max-width:600px){
+ header{padding:17px}
+ nav a{margin-left:9px;font-size:12px}
+ .hero h1{font-size:29px}
+ main{padding:35px 14px}
+ .panel{padding:17px}
+ .options{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">Excellent <span>Generates</span></div>
+ <nav>
+  <a href="#generator">Generator</a>
+  <a href="#about">About</a>
+ </nav>
+</header>
+
+<main>
+ <section class="hero">
+  <div class="badge">FREE AI VIDEO CREATOR</div>
+  <h1>Create Videos With <span>AI</span></h1>
+  <p>Turn your imagination into videos.<br>
+  Create something amazing with Excellent Generates.</p>
+ </section>
+
+ <section class="panel" id="generator">
+  <div class="tabs">
+   <button class="tab active" id="textTab" onclick="setMode('text')">Text to Video</button>
+   <button class="tab" id="imageTab" onclick="setMode('image')">Image to Video</button>
+  </div>
+
+  <label for="prompt">Describe your video</label>
+  <textarea id="prompt" placeholder="Example: A beautiful cinematic sunset over the ocean, realistic lighting..."></textarea>
+
+  <div id="uploadArea" class="upload" hidden>
+   <p>Upload an image to animate</p>
+   <input type="file" id="imageFile" accept="image/*">
+   <p id="fileName"></p>
+  </div>
+
+  <div class="options">
+   <div>
+    <label for="duration">Video duration</label>
+    <select id="duration">
+     <option value="5">5 seconds</option>
+     <option value="10">10 seconds</option>
+    </select>
+   </div>
+   <div>
+    <label for="ratio">Aspect ratio</label>
+    <select id="ratio">
+     <option value="16:9">Landscape (16:9)</option>
+     <option value="9:16">Portrait (9:16)</option>
+     <option value="1:1">Square (1:1)</option>
+    </select>
+   </div>
+  </div>
+
+  <button class="generate" onclick="generateVideo()">Generate Video</button>
+  <p id="message"></p>
+ </section>
+
+ <section class="preview">
+  <h3>Your Video Preview</h3>
+  <div class="preview-box" id="preview">
+   Your generated video will appear here.
+  </div>
+  <a id="download" hidden download="excellent-video.mp4">Download MP4</a>
+ </section>
+
+ <section id="about" style="text-align:center;margin-top:45px">
+  <h2>About Excellent Generates</h2>
+  <p style="color:#999;margin-top:12px;line-height:1.7">
+   An open-source AI video generation platform.
+   Our goal is to make AI video creation accessible to everyone.
+  </p>
+ </section>
+</main>
+
+<footer>© 2026 Excellent Generates. Built for creators.</footer>
+
+<script>
+let mode="text";
+
+function setMode(value){
+ mode=value;
+ document.getElementById("textTab").classList.toggle("active",value==="text");
+ document.getElementById("imageTab").classList.toggle("active",value==="image");
+ document.getElementById("uploadArea").hidden=value!=="image";
+}
+
+document.getElementById("imageFile").addEventListener("change",function(){
+ document.getElementById("fileName").textContent=
+ this.files.length ? this.files[0].name : "";
+});
+
+function generateVideo(){
+ const prompt=document.getElementById("prompt").value.trim();
+ const image=document.getElementById("imageFile").files[0];
+ const message=document.getElementById("message");
+
+ if(!prompt){
+  message.textContent="Please enter a video description first.";
+  return;
+ }
+
+ if(mode==="image" && !image){
+  message.textContent="Please upload an image first.";
+  return;
+ }
+
+ message.textContent=
+ "Your request is ready. The AI video-generation engine is not connected yet. We will connect a free open-source model in the next development step.";
+}
+</script>
+
+</body>
+</html>
